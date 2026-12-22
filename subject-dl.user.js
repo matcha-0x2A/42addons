@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         42 Subject - View & Download (PDF)
 // @namespace    https://intra.42.tech/
-// @version      0.1.0
+// @version      0.1.1
 // @description  Ajoute les boutons Voir et Telecharger le sujet PDF sur les pages projet de intra.42.tech (meme verrouille)
 // @match        https://intra.42.tech/*
 // @downloadURL  https://raw.githubusercontent.com/matcha-0x2A/42addons/main/subject-dl.user.js
@@ -179,6 +179,9 @@
       return { kind: "markdown", text, title: projectId };
     }
 
+    if (lastStatus === 403) {
+      throw new Error("LOCKED_403");
+    }
     throw new Error(`HTTP ${lastStatus || 404}`);
   }
 
@@ -246,7 +249,11 @@
     } catch (err) {
       console.warn("[42 Subject DL]", err);
       btn.classList.add("sdl-err");
-      btn.innerHTML = `<span>❌</span><span>Erreur (${err.message})</span>`;
+      if (err.message === "LOCKED_403") {
+        btn.innerHTML = "<span>🔒</span><span>Projet verrouille (403)</span>";
+      } else {
+        btn.innerHTML = `<span>❌</span><span>Erreur (${err.message})</span>`;
+      }
       setTimeout(() => {
         btn.classList.remove("sdl-err");
         btn.innerHTML = origHtml;
