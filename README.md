@@ -1,6 +1,11 @@
-# 42addons - Occupation des postes (Tardis)
+# 42addons - Userscripts Tampermonkey pour `intra.42.tech`
 
-Userscript Tampermonkey pour afficher en temps réel l'occupation des clusters sur `https://intra.42.tech` (compteurs par cluster, grille par rangée `c{cluster}r{rang}s{siege}`, couleurs libre / occupé via le flux SSE Tardis, et recherche d'un étudiant).
+Collection de userscripts Tampermonkey pour `https://intra.42.tech` :
+
+- **`tardis-occupancy.user.js`** : occupation des clusters en temps réel via Tardis (compteurs par cluster, grille par rangée `c{cluster}r{rang}s{siege}`, couleurs libre / occupé, et recherche d'un étudiant).
+  - Installation en 1 clic : [`tardis-occupancy.user.js`](https://raw.githubusercontent.com/matcha-0x2A/42addons/main/tardis-occupancy.user.js)
+- **`subject-dl.user.js`** : boutons **Voir le sujet (PDF)** et **Télécharger le PDF** directement sur les pages projet de `intra.42.tech` (même verrouillé), via `/adventure/projects/{id}/versions/{v}/subject/{lang}` avec sélecteur `EN` / `FR`.
+  - Installation en 1 clic : [`subject-dl.user.js`](https://raw.githubusercontent.com/matcha-0x2A/42addons/main/subject-dl.user.js)
 
 ## Prérequis (Chrome / Chromium)
 
